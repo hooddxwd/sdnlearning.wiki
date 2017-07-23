@@ -189,30 +189,30 @@ Mininet 2.0允许设置链接参数，这些可以在指令行自动设定：
 
 当提供一个定制的mininet文件时，就可以添加新的拓扑，交换机类型和测试。例如：
 
-`from mininet.topo import Topo
+    from mininet.topo import Topo
 
-class MyTopo( Topo ):
-    "Simple topology example."
+    class MyTopo( Topo ):
+        "Simple topology example."
 
-    def __init__( self ):
-        "Create custom topo."
+        def __init__( self ):
+            "Create custom topo."
 
-        # Initialize topology
-        Topo.__init__( self )
+            # Initialize topology
+            Topo.__init__( self )
 
-        # Add hosts and switches
-        leftHost = self.addHost( 'h1' )
-        rightHost = self.addHost( 'h2' )
-        leftSwitch = self.addSwitch( 's3' )
-        rightSwitch = self.addSwitch( 's4' )
+            # Add hosts and switches
+            leftHost = self.addHost( 'h1' )
+            rightHost = self.addHost( 'h2' )
+            leftSwitch = self.addSwitch( 's3' )
+            rightSwitch = self.addSwitch( 's4' )
 
-        # Add links
-        self.addLink( leftHost, leftSwitch )
-        self.addLink( leftSwitch, rightSwitch )
-        self.addLink( rightSwitch, rightHost )
+            # Add links
+            self.addLink( leftHost, leftSwitch )
+            self.addLink( leftSwitch, rightSwitch )
+            self.addLink( rightSwitch, rightHost )
 
 
-topos = { 'mytopo': ( lambda: MyTopo() ) }
+    topos = { 'mytopo': ( lambda: MyTopo() ) }
 
 >$ sudo mn --custom ~/mininet/custom/topo-2sw-2host.py --topo mytopo --test pingall
 ## ID = MAC
