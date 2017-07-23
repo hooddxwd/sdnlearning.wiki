@@ -132,49 +132,48 @@ ping不是唯一能运行在主机上的指令。Mininet主机可以运行任意
 下一步，在h1上启动一个简单的HTTP服务器，从h2发送一个请求，接下来关闭这个网络服务器：
 
 >mininet> h1 python -m SimpleHTTPServer 80 &
-mininet> h2 wget -O - h1
-...
-mininet> h1 kill %python
+>mininet> h2 wget -O - h1
+>...
+>mininet> h1 kill %python
 
 退出CLI：
 
-mininet> exit
+>mininet> exit
 清除：
 
-$ sudo mn -c
-2. 进阶启动选项
-运行一个回归测试
+》$ sudo mn -c
+#2. 进阶启动选项
+##运行一个回归测试
 
 Mininet也可被用来执行独用的回归测试：
 
-$ sudo mn --test pingpair
+>$ sudo mn --test pingpair
 
 这个指令创建了一个最小的拓扑，启动OpenFlow参考控制器，运行了一个所有对的ping测试，并且拆除拓扑和控制器。
 
 另一个有用的测试是iperf：
 
-$ sudo mn --test iperf
+>$ sudo mn --test iperf
 
 这个指令创建了相同的mininet，在一个主机上运行了一个iperf服务器，在第二台主机上运行了iperf客户端，然后解析了达到的带宽。
-改变拓扑大小和类型
+##改变拓扑大小和类型
 
 默认的拓扑是一个交换机连着两台主机。可以用--topo修改拓扑，并且把参数传入。例如，验证一个交换机连着三台主机的所有对ping测试：
 
-$ sudo mn --test pingall --topo single,3
+>$ sudo mn --test pingall --topo single,3
 
 另一个例子，一个线型拓扑（每个交换机连着一台主机，所有的交换机连成一条线）：
 
-$ sudo mn --test pingall --topo linear,4
-链接变化
+>$ sudo mn --test pingall --topo linear,4
+##链接变化
 
 Mininet 2.0允许设置链接参数，这些可以在指令行自动设定：
 
-$ sudo mn --link tc,bw=10,delay=10ms
+>$ sudo mn --link tc,bw=10,delay=10ms
 
-mininet> iperf
-...
-
-mininet> h1 ping -c10 h2
+>mininet> iperf
+>...
+>mininet> h1 ping -c10 h2
 
 如果每个链接的延迟是10ms，那么RTT（Round-trip time同一个封包来回时间）应当是40ms，因为ICMP请求遍历两条链接（一条去交换机，一条去终点），并且ICMP回应遍历两条链接回来。
 
