@@ -202,40 +202,38 @@ Mininet 2.0允许设置链接参数，这些可以在指令行自动设定：
 
 >mininet> h1 ifconfig
 
-h1-eth0 Link encap:Ethernet HWaddr 00:00:00:00:00:01
+>h1-eth0 Link encap:Ethernet HWaddr 00:00:00:00:00:01
 
-inet addr:10.0.0.1 Bcast:10.255.255.255 Mask:255.0.0.0
+>inet addr:10.0.0.1 Bcast:10.255.255.255 Mask:255.0.0.0
 
-UP BROADCAST RUNNING MULTICAST MTU:1500 Metric:1
+>UP BROADCAST RUNNING MULTICAST MTU:1500 Metric:1
 
-RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+>RX packets:0 errors:0 dropped:0 overruns:0 frame:0
 
-TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+>TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
 
-collisions:0 txqueuelen:1000
+>collisions:0 txqueuelen:1000
 
-RX bytes:0 (0.0 B) TX bytes:0 (0.0 B)
+>RX bytes:0 (0.0 B) TX bytes:0 (0.0 B)
 
 >mininet> exit
 ##XTerms显示
 
 为了更复杂的debugging，可以启动Mininet产生一个或多个xterm
 
-$ sudo mn -x
-
-也可以产生附加的xterm如下
+>$ sudo mn -x
 
 Xterm在运行可能会取消的交互式指令时也很有用，当你想看到输出结果时。
 
 例如：在标记为“switch: s1 (root)”的xterm中，运行：
 
-# dpctl dump-flows tcp:127.0.0.1:6634
+># dpctl dump-flows tcp:127.0.0.1:6634
 
 什么都不会输出，没有流被加到交换机里，在其他交换机上用dpctl，用详细模式启动mininet，然后当交换机被创建时查看被动监听端口
 
 现在，在标记为 “host: h1”的xterm中，运行：
 
-# ping 10.0.0.2
+># ping 10.0.0.2
 
 回到s1的xterm并倾倒（dump）流： # dpctl dump-flows tcp:127.0.0.1:6634
 
@@ -244,11 +242,11 @@ Xterm在运行可能会取消的交互式指令时也很有用，当你想看到
 通过查看ifconfig，可以分辨一个xterm是否是根命名空间的。如果所有的接口都被显示出来（包括eth0），它就在根命名空间里，另外，它的标题应该包括 “(root)”。
 
 xterm会自动关闭。
-其他交换机类型
+## 其他交换机类型
 
 可以用其他交换机类型，例如，运行user-space交换机：
 
-$ sudo mn --switch user --test iperf
+>$ sudo mn --switch user --test iperf
 
 注意和之前的核交换机比起来，这个的TCP iperf带宽明显小很多。
 
@@ -258,22 +256,22 @@ $ sudo mn --switch user --test iperf
 
 另一个例子是Open vSwitch（OVS），这在Mininet虚拟机里已经预装了，iperf报告的TCP带宽应当和OpenFlow核模块想死，并且可能更快：
 
-$ sudo mn --switch ovsk --test iperf
-Mininet基准
+>$ sudo mn --switch ovsk --test iperf
+## Mininet基准
 
 要记录建立和关闭一个拓扑的时间，使用测试"none":
 
-$ sudo mn --test none
+>$ sudo mn --test none
 所有东西在它们自己的命名空间（仅限用户交换机）
 
 默认的，主机都放在它们自己的命名空间中，但是交换机和控制器在根命名空间。要把交换机放在它们自己的命名空间，传递--innamespace选项：
 
-$ sudo mn --innamespace --switch user
+>$ sudo mn --innamespace --switch user
 
 交换机会和控制器通过一个单独的桥控制连接交流，而不是使用loopback。这个选项并不是特别好用，但是它确实举了一个如何孤立不同的交换机的例子。
 
 注意这个选项在Open vSwitch中不好用。
-Mininet 控制行借口（CLI）
+# Mininet 控制行接口（CLI）
 显示选项
 
 要看CLI选择的清单，启动一个最小拓扑并让它保持运行：
