@@ -132,8 +132,11 @@ ping不是唯一能运行在主机上的指令。Mininet主机可以运行任意
 下一步，在h1上启动一个简单的HTTP服务器，从h2发送一个请求，接下来关闭这个网络服务器：
 
 >mininet> h1 python -m SimpleHTTPServer 80 &
+
 >mininet> h2 wget -O - h1
+
 >...
+
 >mininet> h1 kill %python
 
 退出CLI：
@@ -141,7 +144,7 @@ ping不是唯一能运行在主机上的指令。Mininet主机可以运行任意
 >mininet> exit
 清除：
 
-》$ sudo mn -c
+>$ sudo mn -c
 #2. 进阶启动选项
 ##运行一个回归测试
 
@@ -172,46 +175,42 @@ Mininet 2.0允许设置链接参数，这些可以在指令行自动设定：
 >$ sudo mn --link tc,bw=10,delay=10ms
 
 >mininet> iperf
+
 >...
+
 >mininet> h1 ping -c10 h2
 
 如果每个链接的延迟是10ms，那么RTT（Round-trip time同一个封包来回时间）应当是40ms，因为ICMP请求遍历两条链接（一条去交换机，一条去终点），并且ICMP回应遍历两条链接回来。
 
-也可以用 Mininet’s Python API自己定制每条链接。
-定制拓扑
+也可以用[Mininet’s Python API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet)自己定制每条链接。
+##定制拓扑
 
 使用简单的Python API可以很容易定制拓扑，在custom/topo-2sw-2host.py里有个简单的例子，这个例子里，两个交换机直接相连，每个交换机上连有一台主机。
 
 当提供一个定制的mininet文件时，就可以添加新的拓扑，交换机类型和测试。例如：
 
-$ sudo mn --custom ~/mininet/custom/topo-2sw-2host.py --topo mytopo --test pingall
-ID = MAC
+>$ sudo mn --custom ~/mininet/custom/topo-2sw-2host.py --topo mytopo --test pingall
+##ID = MAC
 
 默认地，主机以一个随机分配的MAC地址启动，这会让debugging更难，因为每次Mininet被创建时，MAC地址都不一样，因此把控制交通和特定主机关联起来就很难。
 
 --mac指令非常有用，把主机MAC和IP地址设置为小的独一无二的易读的ID。
 
-$ sudo mn --mac
+>$ sudo mn --mac
 
-...
+>...
 
-mininet> h1 ifconfig
-
+>mininet> h1 ifconfig
 h1-eth0 Link encap:Ethernet HWaddr 00:00:00:00:00:01
-
 inet addr:10.0.0.1 Bcast:10.255.255.255 Mask:255.0.0.0
-
 UP BROADCAST RUNNING MULTICAST MTU:1500 Metric:1
-
 RX packets:0 errors:0 dropped:0 overruns:0 frame:0
-
 TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
 collisions:0 txqueuelen:1000
-
 RX bytes:0 (0.0 B) TX bytes:0 (0.0 B)
 
-mininet> exit
-XTerms显示
+>mininet> exit
+##XTerms显示
 
 为了更复杂的debugging，可以启动Mininet产生一个或多个xterm
 
