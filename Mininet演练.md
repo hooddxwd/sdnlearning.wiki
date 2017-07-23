@@ -58,7 +58,7 @@ run on multiple servers (experimental!)
 node placement for --cluster (experimental!)
 
 使用ctrl+D可以关闭mininet。
-# 启动Wireshark
+## 启动Wireshark
 
 >$ sudo wireshark &
 ## 与主机，交换机进行交互
@@ -87,7 +87,7 @@ node placement for --cluster (experimental!)
 
 倾倒所有节点的信息：
 
-mininet> dump
+>mininet> dump
 
 可以看到交换机和两个主机。
 
@@ -142,7 +142,7 @@ ping不是唯一能运行在主机上的指令。Mininet主机可以运行任意
 退出CLI：
 
 >mininet> exit
-清除：
+## 清除：
 
 >$ sudo mn -c
 # 2. 进阶启动选项
@@ -172,13 +172,10 @@ Mininet也可被用来执行独用的回归测试：
 
 Mininet 2.0允许设置链接参数，这些可以在指令行自动设定：
 
->$ sudo mn --link tc,bw=10,delay=10ms
-
->mininet> iperf
-
->...
-
->mininet> h1 ping -c10 h2
+ >$ sudo mn --link tc,bw=10,delay=10ms
+ mininet> iperf
+ ...
+ mininet> h1 ping -c10 h2
 
 如果每个链接的延迟是10ms，那么RTT（Round-trip time同一个封包来回时间）应当是40ms，因为ICMP请求遍历两条链接（一条去交换机，一条去终点），并且ICMP回应遍历两条链接回来。
 
