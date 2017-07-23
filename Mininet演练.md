@@ -58,14 +58,14 @@ run on multiple servers (experimental!)
 node placement for --cluster (experimental!)
 
 使用ctrl+D可以关闭mininet。
-启动Wireshark
+#启动Wireshark
 
-$ sudo wireshark &
-与主机，交换机进行交互
+>$ sudo wireshark &
+##与主机，交换机进行交互
 
 开始最小的拓扑并进入指令行接口（CLI Command-Line Interface)。
 
-$ sudo mn
+>$ sudo mn
 
 默认拓扑是最小化的拓扑，包括一个连有两个主机的OpenFlow核交换机，以及OpenFlow参考控制器。这个拓扑也可用--topo=minimal来指定，其他的拓扑结构参考上文--topo部分
 
@@ -75,15 +75,15 @@ $ sudo mn
 
 显示Mininet的CLI指令：
 
-mininet> help
+>mininet> help
 
 显示节点：
 
-mininet> nodes
+>mininet> nodes
 
 显示链接：
 
-mininet> net
+>mininet> net
 
 倾倒所有节点的信息：
 
@@ -93,22 +93,22 @@ mininet> dump
 
 如果Mininet CLI的以主机，交换机或是控制器名字开头，指令就会在这个节点执行。
 
-mininet> h1 ifconfig -a
+>mininet> h1 ifconfig -a
 
 可以看到主机的h1-eth0和环回（lo）接口。注意，在linux主系统运行ifconfig时，看不到接口(h1-eht0)，因为它是在主机进程的网络命名空间中特定的。
 
 相反的，交换机是默认运行在根网络命名空间中的，所以在交换机上运行指令和在普通终端运行结果相同
 
-mininet> s1 ifconfig -a
+>mininet> s1 ifconfig -a
 
 这将显示交换机的接口。
 
 在h1 和s1上运行 arp 和route，强调主机有孤立的网络状态。把每个主机，交换机和控制机布置在他们孤立的网络命名空间中是可能的，但是这样做没好处，除非想要复制一个复杂的多控制器网络。 在--innamespace 选项中，Mininet支持这样做。
-测试主机间的连通性
+##测试主机间的连通性
 
-验证可以从主机0 ping 到主机1
+从主机0 ping 到主机1
 
-mininet> h1 ping -c 1 h2
+>mininet> h1 ping -c 1 h2
 
 在指令中后一个出现的节点名字会被IP地址代替(h2)
 
@@ -118,24 +118,22 @@ mininet> h1 ping -c 1 h2
 
 重复ping：
 
-mininet> h1 ping -c 1 h2
+>mininet> h1 ping -c 1 h2
 
 可以看到第二次ping的时间大大缩短（<100us)。包含ICMP ping的交通的流表项已被预装在交换机里，所以没有生成控制交通，这个包被直接传给交换机。
 
 pingall指令ping所有的对：
 
-mininet> pingall
-运行一个简单的网络服务器/客户端
+>mininet> pingall
+##运行一个简单的网络服务器/客户端
 
 ping不是唯一能运行在主机上的指令。Mininet主机可以运行任意能在底层的Linux 系统（或是虚拟机）及其文件系统的指令或是应用。还可以输入bash指令，包括作业控制（&，jobs,kill等等）
 
 下一步，在h1上启动一个简单的HTTP服务器，从h2发送一个请求，接下来关闭这个网络服务器：
 
-mininet> h1 python -m SimpleHTTPServer 80 &
-
+>mininet> h1 python -m SimpleHTTPServer 80 &
 mininet> h2 wget -O - h1
 ...
-
 mininet> h1 kill %python
 
 退出CLI：
