@@ -188,17 +188,8 @@ Mininet 2.0允许设置链接参数，这些可以在指令行自动设定：
 使用简单的Python API可以很容易定制拓扑，在custom/topo-2sw-2host.py里有个简单的例子，这个例子里，两个交换机直接相连，每个交换机上连有一台主机。
 
 当提供一个定制的mininet文件时，就可以添加新的拓扑，交换机类型和测试。例如：
-"""Custom topology example
 
-Two directly connected switches plus a host for each switch:
-
-   host --- switch --- switch --- host
-
-Adding the 'topos' dict with a key/value pair to generate our newly defined
-topology enables one to pass in '--topo=mytopo' from the command line.
-"""
-
-from mininet.topo import Topo
+`from mininet.topo import Topo
 
 class MyTopo( Topo ):
     "Simple topology example."
