@@ -58,10 +58,10 @@ run on multiple servers (experimental!)
 node placement for --cluster (experimental!)
 
 使用ctrl+D可以关闭mininet。
-#启动Wireshark
+# 启动Wireshark
 
 >$ sudo wireshark &
-##与主机，交换机进行交互
+## 与主机，交换机进行交互
 
 开始最小的拓扑并进入指令行接口（CLI Command-Line Interface)。
 
@@ -104,7 +104,7 @@ mininet> dump
 这将显示交换机的接口。
 
 在h1 和s1上运行 arp 和route，强调主机有孤立的网络状态。把每个主机，交换机和控制机布置在他们孤立的网络命名空间中是可能的，但是这样做没好处，除非想要复制一个复杂的多控制器网络。 在--innamespace 选项中，Mininet支持这样做。
-##测试主机间的连通性
+## 测试主机间的连通性
 
 从主机0 ping 到主机1
 
@@ -125,7 +125,7 @@ mininet> dump
 pingall指令ping所有的对：
 
 >mininet> pingall
-##运行一个简单的网络服务器/客户端
+## 运行一个简单的网络服务器/客户端
 
 ping不是唯一能运行在主机上的指令。Mininet主机可以运行任意能在底层的Linux 系统（或是虚拟机）及其文件系统的指令或是应用。还可以输入bash指令，包括作业控制（&，jobs,kill等等）
 
@@ -145,8 +145,8 @@ ping不是唯一能运行在主机上的指令。Mininet主机可以运行任意
 清除：
 
 >$ sudo mn -c
-#2. 进阶启动选项
-##运行一个回归测试
+# 2. 进阶启动选项
+## 运行一个回归测试
 
 Mininet也可被用来执行独用的回归测试：
 
@@ -159,7 +159,7 @@ Mininet也可被用来执行独用的回归测试：
 >$ sudo mn --test iperf
 
 这个指令创建了相同的mininet，在一个主机上运行了一个iperf服务器，在第二台主机上运行了iperf客户端，然后解析了达到的带宽。
-##改变拓扑大小和类型
+## 改变拓扑大小和类型
 
 默认的拓扑是一个交换机连着两台主机。可以用--topo修改拓扑，并且把参数传入。例如，验证一个交换机连着三台主机的所有对ping测试：
 
@@ -168,7 +168,7 @@ Mininet也可被用来执行独用的回归测试：
 另一个例子，一个线型拓扑（每个交换机连着一台主机，所有的交换机连成一条线）：
 
 >$ sudo mn --test pingall --topo linear,4
-##链接变化
+## 链接变化
 
 Mininet 2.0允许设置链接参数，这些可以在指令行自动设定：
 
@@ -183,14 +183,14 @@ Mininet 2.0允许设置链接参数，这些可以在指令行自动设定：
 如果每个链接的延迟是10ms，那么RTT（Round-trip time同一个封包来回时间）应当是40ms，因为ICMP请求遍历两条链接（一条去交换机，一条去终点），并且ICMP回应遍历两条链接回来。
 
 也可以用[Mininet’s Python API](https://github.com/mininet/mininet/wiki/Introduction-to-Mininet)自己定制每条链接。
-##定制拓扑
+## 定制拓扑
 
 使用简单的Python API可以很容易定制拓扑，在custom/topo-2sw-2host.py里有个简单的例子，这个例子里，两个交换机直接相连，每个交换机上连有一台主机。
 
 当提供一个定制的mininet文件时，就可以添加新的拓扑，交换机类型和测试。例如：
 
 >$ sudo mn --custom ~/mininet/custom/topo-2sw-2host.py --topo mytopo --test pingall
-##ID = MAC
+## ID = MAC
 
 默认地，主机以一个随机分配的MAC地址启动，这会让debugging更难，因为每次Mininet被创建时，MAC地址都不一样，因此把控制交通和特定主机关联起来就很难。
 
@@ -217,7 +217,7 @@ Mininet 2.0允许设置链接参数，这些可以在指令行自动设定：
 >RX bytes:0 (0.0 B) TX bytes:0 (0.0 B)
 
 >mininet> exit
-##XTerms显示
+## XTerms显示
 
 为了更复杂的debugging，可以启动Mininet产生一个或多个xterm
 
@@ -227,15 +227,15 @@ Xterm在运行可能会取消的交互式指令时也很有用，当你想看到
 
 例如：在标记为“switch: s1 (root)”的xterm中，运行：
 
-># dpctl dump-flows tcp:127.0.0.1:6634
+>\# dpctl dump-flows tcp:127.0.0.1:6634
 
 什么都不会输出，没有流被加到交换机里，在其他交换机上用dpctl，用详细模式启动mininet，然后当交换机被创建时查看被动监听端口
 
 现在，在标记为 “host: h1”的xterm中，运行：
 
-># ping 10.0.0.2
+>\# ping 10.0.0.2
 
-回到s1的xterm并倾倒（dump）流： # dpctl dump-flows tcp:127.0.0.1:6634
+回到s1的xterm并倾倒（dump）流： \# dpctl dump-flows tcp:127.0.0.1:6634
 
 现在可以看到多个流表项。或者（通常也是更方便的），可以用Mininet CLI 内置的dpctl指令而不用任何xterm，或是手动指定交换机的IP和端口。
 
@@ -271,75 +271,75 @@ xterm会自动关闭。
 交换机会和控制器通过一个单独的桥控制连接交流，而不是使用loopback。这个选项并不是特别好用，但是它确实举了一个如何孤立不同的交换机的例子。
 
 注意这个选项在Open vSwitch中不好用。
-# Mininet 控制行接口（CLI）
-显示选项
+# 3.Mininet 控制行接口（CLI）
+## 显示选项
 
 要看CLI选择的清单，启动一个最小拓扑并让它保持运行：
 
-$ sudo mn
+>$ sudo mn
 
 显示选项：
 
-mininet> help
-Python解释器
+>mininet> help
+## Python解释器
 
 如果Mininet指令行的第一部分是py，那么这个指令将被用Python执行。这在扩展mininet很有用，也可以探索它的内部工作。每个主机，交换机以及控制器都有一个节点对象。
 
 在Mininet指令行，运行：
 
-mininet> py 'hello ' + 'world'
+>mininet> py 'hello ' + 'world'
 
 输出可达的本地变量：
 
-mininet> py locals()
+>mininet> py locals()
 
 接下来，使用dir()函数查看某个节点的方法和属性：
 
-mininet> py dir(s1)
+>mininet> py dir(s1)
 
 可以使用help()函数读取在线文档查看某个节点可用的函数（按q退出）：
 
-mininet> py help(h1)
+>mininet> py help(h1)
 
 也可以评估变量的函数：
 
-mininet> py h1.IP()
-链接上/下
+>mininet> py h1.IP()
+## 链接上/下
 
 在错误容忍测试中，让链接上或者下很有用。
 
 让虚拟以太网对中的一半失效：
 
-mininet> link s1 h1 down
+>mininet> link s1 h1 down
 
 可以看到一条OpenFlow端口状态改变通知生成。把链接连回来：
 
-mininet> link s1 h1 up
-Xterm展示
+>mininet> link s1 h1 up
+## Xterm展示
 
 展示h1和h2的xterm
 
-mininet> xterm h1 h2
-Python API例子
+>mininet> xterm h1 h2
+# 4.Python API例子
 
 Mininet目录下的example文件夹里包含了如何使用Mininet的Python API的例子，也有潜在的有用的还没被集成到主代码中的代码。
 每个主机的SSH守护进程
 
-在每个主机上运行SSH守护进程：
+## 在每个主机上运行SSH守护进程
 
-$ sudo ~/mininet/examples/sshd.py
+>$ sudo ~/mininet/examples/sshd.py
 
 在另一个终端里，可以ssh到任意主机以及运行可交互指令：
 
-$ ssh 10.0.0.1
+>$ ssh 10.0.0.1
 
-$ ping 10.0.0.2
+>$ ping 10.0.0.2
 
-...
+>...
 
-$ exit
+>$ exit
 
 退出SSH例子mininet：
 
-$ exit
+>$ exit
 
