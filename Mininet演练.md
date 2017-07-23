@@ -201,12 +201,19 @@ Mininet 2.0允许设置链接参数，这些可以在指令行自动设定：
 >...
 
 >mininet> h1 ifconfig
+
 h1-eth0 Link encap:Ethernet HWaddr 00:00:00:00:00:01
+
 inet addr:10.0.0.1 Bcast:10.255.255.255 Mask:255.0.0.0
+
 UP BROADCAST RUNNING MULTICAST MTU:1500 Metric:1
+
 RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+
 TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+
 collisions:0 txqueuelen:1000
+
 RX bytes:0 (0.0 B) TX bytes:0 (0.0 B)
 
 >mininet> exit
