@@ -172,10 +172,13 @@ Mininet也可被用来执行独用的回归测试：
 
 Mininet 2.0允许设置链接参数，这些可以在指令行自动设定：
 
- >$ sudo mn --link tc,bw=10,delay=10ms
- mininet> iperf
- ...
- mininet> h1 ping -c10 h2
+>$ sudo mn --link tc,bw=10,delay=10ms
+ 
+>mininet> iperf
+ 
+>...
+ 
+>mininet> h1 ping -c10 h2
 
 如果每个链接的延迟是10ms，那么RTT（Round-trip time同一个封包来回时间）应当是40ms，因为ICMP请求遍历两条链接（一条去交换机，一条去终点），并且ICMP回应遍历两条链接回来。
 
@@ -185,6 +188,40 @@ Mininet 2.0允许设置链接参数，这些可以在指令行自动设定：
 使用简单的Python API可以很容易定制拓扑，在custom/topo-2sw-2host.py里有个简单的例子，这个例子里，两个交换机直接相连，每个交换机上连有一台主机。
 
 当提供一个定制的mininet文件时，就可以添加新的拓扑，交换机类型和测试。例如：
+"""Custom topology example
+
+Two directly connected switches plus a host for each switch:
+
+   host --- switch --- switch --- host
+
+Adding the 'topos' dict with a key/value pair to generate our newly defined
+topology enables one to pass in '--topo=mytopo' from the command line.
+"""
+
+from mininet.topo import Topo
+
+class MyTopo( Topo ):
+    "Simple topology example."
+
+    def __init__( self ):
+        "Create custom topo."
+
+        # Initialize topology
+        Topo.__init__( self )
+
+        # Add hosts and switches
+        leftHost = self.addHost( 'h1' )
+        rightHost = self.addHost( 'h2' )
+        leftSwitch = self.addSwitch( 's3' )
+        rightSwitch = self.addSwitch( 's4' )
+
+        # Add links
+        self.addLink( leftHost, leftSwitch )
+        self.addLink( leftSwitch, rightSwitch )
+        self.addLink( rightSwitch, rightHost )
+
+
+topos = { 'mytopo': ( lambda: MyTopo() ) }
 
 >$ sudo mn --custom ~/mininet/custom/topo-2sw-2host.py --topo mytopo --test pingall
 ## ID = MAC
