@@ -280,6 +280,7 @@ import net.floodlightcontroller.core.web.serializers.SwitchMessagePairSerializer
     h4 -> h1 h2 h3
     *** Results: 0% dropped (0/12 lost)
 打开REST URL得到结果：
+
     $ curl -s http://localhost:8080/wm/pktinhistory/history/json | python -mjson.tool
     [
         {
