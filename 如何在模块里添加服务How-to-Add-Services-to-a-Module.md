@@ -20,7 +20,7 @@ Interfaces: IFloodlightModule  IOFMessageListener
     import net.floodlightcontroller.core.types.SwitchMessagePair;
     
     import net.floodlightcontroller.util.ConcurrentCircularBuffer;
-1.2.设置Module Dependencies
+## 1.2.设置Module Dependencies
 
 因为要监听OpenFlow消息，需要用FloodlightProvider (IFloodlightProviderService类)注册，在class里加入成员变量
 
@@ -43,7 +43,7 @@ protected IFloodlightProviderService floodlightProvider;
         floodlightProvider = context.getServiceImpl(IFloodlightProviderService.class);
         buffer = new ConcurrentCircularBuffer<SwitchMessagePair>(SwitchMessagePair.class, 100);
     }
-1.3.处理OpenFlow消息
+## 1.3.处理OpenFlow消息
 
 在StartUp()里处理OpenFlow的PacketIn消息
     @Override
@@ -76,13 +76,13 @@ isCallbackOrderingPrereq()和isCallbackOrderingPostreq()保持return false，因
 对于每一个PacketIn消息，把它加入buffer中
 返回值为Command.CONTINUE，告知IFloodlightProvider把PacketIn传给下一个模块
 返回值为Command.STOP表示在这停止
-2.添加REST API
+# 2.添加REST API
 
 现在有了一个完整的模块实现，但是没法从中得到信息。接下来，让模块输出一个service并把它绑定到REST API模块上
 添加一个Restlet的步骤为：
-1.在net.floodlightcontroller.controller.internal.Controller里注册一个Restlet
-2.实现一个*WebRoutable类，这个类实现了RestletRoutable并且提供getRestlet()和basePath()
-3.实现一个继承了ServerResource的*Resource类，并且实现了@Get和@Put函数
+1. 在net.floodlightcontroller.controller.internal.Controller里注册一个Restlet
+2. 实现一个*WebRoutable类，这个类实现了RestletRoutable并且提供getRestlet()和basePath()
+3. 实现一个继承了ServerResource的*Resource类，并且实现了@Get和@Put函数
 接下来在net.floodlightcontroller.pktinhistory中创建一个继承自IFloodlightService的接口IPktinHistoryService, 这个service有一个方法：getBuffer()，用以检索Circular Buffer。
 
     package net.floodlightcontroller.pktinhistory;
@@ -114,7 +114,8 @@ isCallbackOrderingPrereq()和isCallbackOrderingPostreq()保持return false，因
     
     @Override
     public Map<Class<? extends IFloodlightService>, IFloodlightService> getServiceImpls() {
-        Map<Class<? extends IFloodlightService>, IFloodlightService> m = new HashMap<Class<? extends IFloodlightService>, IFloodlightService>();
+        Map<Class<? extends IFloodlightService>, IFloodlightService> m = new HashMap<Class<? extends 
+                  IFloodlightService>, IFloodlightService>();
         m.put(IPktinHistoryService.class, this);
         return m;
     }
@@ -246,7 +247,7 @@ getServiceImpls()告知模块系统，我们是提供service的类
     public class SwitchMessagePair {
 （需要import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import net.floodlightcontroller.core.web.serializers.SwitchMessagePairSerializer;）
-3.读模块：
+# 3.读模块：
 
 告知Floodlight在启动时读取模块。首先告知loader模块的存在，在src/main/resources/META-INF/services/net.floodlight.core.module.IFloodlightModule中添加一行：
 
@@ -255,7 +256,7 @@ import net.floodlightcontroller.core.web.serializers.SwitchMessagePairSerializer
 接下来修改Floodlight模块配置文件src/main/resources/floodlightdefault.properties，添加如下：
     floodlight.modules = *****************,\
     net.floodlightcontroller.pktinhistory.PktInHistory
-4.使用mininet测试
+# 4.使用mininet测试
     $ sudo mn --controller=remote --ip=[Your IP Address] --mac --topo=tree,2
     *** Adding controller
     *** Creating network
