@@ -123,65 +123,67 @@ Interfaces: IOFMessageListener and FloodlightModule
 
 在开始之前需要加入一些依赖：
 
-    ```import net.floodlightcontroller.core.IFloodlightProviderService;```
-    ```import java.util.ArrayList;```
-    ```import java.util.concurrent.ConcurrentSkipListSet;```
-    ```import java.util.Set;```
-    ```import net.floodlightcontroller.packet.Ethernet;```
-    ```import org.slf4j.Logger;```
-    ```import org.slf4j.LoggerFactory;```
+    import net.floodlightcontroller.core.IFloodlightProviderService;
+    import java.util.ArrayList;
+    import java.util.concurrent.ConcurrentSkipListSet;
+    import java.util.Set;
+    import net.floodlightcontroller.packet.Ethernet;
+    import org.slf4j.Logger;
+    import org.slf4j.LoggerFactory;
  
 首先加入一些成员变量。因为监听OpenFlow信息，我们需要用FloodlightProvider（IFloodlightProviderService类）注册，需要一个Set来储存看到的MAC地址，最后，需要一个Logger来输出我们看到的
 
-`protected IFloodlightProviderService floodlightProvider;`
-`protected Set<Long> macAddresses;`
-`protected static Logger logger;`
+    protected IFloodlightProviderService floodlightProvider;
+    protected Set<Long> macAddresses;
+    protected static Logger logger;
 
 现在我们需要连接到模块加载系统，修改getModuleDependencies()来告诉模块加载器：
 
-`@Override`
-`public Collection<Class<? extends IFloodlightService>> getModuleDependencies() {`
-    `Collection<Class<? extends IFloodlightService>> l =`
-        `new ArrayList<Class<? extends IFloodlightService>>();`
-    `l.add(IFloodlightProviderService.class);`
-    `return l;`
-`}`
+    @Override
+    public Collection<Class<? extends IFloodlightService>> getModuleDependencies() {
+        Collection<Class<? extends IFloodlightService>> l =
+            new ArrayList<Class<? extends IFloodlightService>>();
+        l.add(IFloodlightProviderService.class);
+        return l;
+    }
 现在创建初始化方法，它被用来加载依赖以及初始化数据结构：
 
-`@Override`
-`public void init(FloodlightModuleContext context) throws FloodlightModuleException {`
-    `floodlightProvider = context.getServiceImpl(IFloodlightProviderService.class);`
-    `macAddresses = new ConcurrentSkipListSet<Long>();`
-    `logger = LoggerFactory.getLogger(MACTracker.class);`
-`}`
+    @Override
+    public void init(FloodlightModuleContext context) throws FloodlightModuleException {
+        floodlightProvider = context.getServiceImpl(IFloodlightProviderService.class);
+        macAddresses = new ConcurrentSkipListSet<Long>();
+        logger = LoggerFactory.getLogger(MACTracker.class);
+    }
 
 ## 处理Packet-In消息：
 
 在StartUp方法里注册Packet_In消息：
 
-`@Override`
-`public void startUp(FloodlightModuleContext context) {`
-    `floodlightProvider.addOFMessageListener(OFType.PACKET_IN, this);`
-`}`
+    @Override
+    public void startUp(FloodlightModuleContext context) {
+        floodlightProvider.addOFMessageListener(OFType.PACKET_IN, this);
+    }
 
 使用getName()来给OFMessage监听器提供ID：
 
-`@Override`
-`public String getName() {`
-    `return MACTracker.class.getSimpleName();`
-`}`
+    @Override    
+    public String getName() {
+        return MACTracker.class.getSimpleName();
+    }
 现在定义我们需要Packet_In消息的行为，返回Command.CONTINUE使得这个消息可以继续被其他Packet_In处理器处理：
 
-`@Override`
-`public net.floodlightcontroller.core.IListener.Command receive(IOFSwitch sw, OFMessage msg, FloodlightContext cntx) {`
-    `Ethernet eth =IFloodlightProviderService.bcStore.get(cntx,IFloodlightProviderService.CONTEXT_PI_PAYLOAD);`
-    `Long sourceMACHash = eth.getSourceMACAddress().getLong();`
-    `if (!macAddresses.contains(sourceMACHash)) {`
-        `macAddresses.add(sourceMACHash);`
-        `logger.info("MAC Address: {} seen on switch: {}",eth.getSourceMACAddress().toString(),sw.getId().toString());`
-    `}`
-    `return Command.CONTINUE;`
-`}`
+    @Override
+    public net.floodlightcontroller.core.IListener.Command receive(IOFSwitch sw, OFMessage msg, 
+            FloodlightContext cntx) {
+        Ethernet eth =IFloodlightProviderService.bcStore.get(cntx,IFloodlightProviderService.CONTEXT_PI_PAYLOAD);
+        Long sourceMACHash = eth.getSourceMACAddress().getLong();
+        if (!macAddresses.contains(sourceMACHash)) {
+            macAddresses.add(sourceMACHash);
+            logger.info("MAC Address: {} seen on switch:
+                             {}",eth.getSourceMACAddress().toString(),sw.getId().toString());
+        }
+        return Command.CONTINUE;
+    }
 
 ## 在处理OpenFlow消息时给模块排序：
 
@@ -195,12 +197,12 @@ isCallbackOrderingPostreq() 定义了那些在我们模块之后处理消息的�
 
 首先，告知loader这个模块的存在。在src/main/resources/META-INF/services/net.floodlightcontroller.core.module.IFloodlightModule中加入如下：
 
-`net.floodlightcontroller.mactracker.MACTracker`
+    net.floodlightcontroller.mactracker.MACTracker
 
 接下来，修改Floodlight模块配置文件src/main/resources/floodlightdefault.properties
 
-`floodlight.modules = <leave the defaultlist of modules in place>, net.floodlightcontroller.mactracker.MACTracker`
+    floodlight.modules = <leave the defaultlist of modules in place>, net.floodlightcontroller.mactracker.MACTracker
 
 最后，运行controller。
 
-`$ sudo mn --controller=remote --switch=ovsk,protocols=OpenFlow13`
+    $ sudo mn --controller=remote --switch=ovsk,protocols=OpenFlow13
